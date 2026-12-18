@@ -1,83 +1,92 @@
+# W-GM Counter
+**By AdNovea® © 2018**
 
-#W-GM Counter 
-by AdNovea (c)2018
-
-**************************************************************************************
-W-GM Counter is a very low cost DIY Wifi Geiger-Müller counter (radioactivity).
-
-The overall A-GM project is aimed for providing a long-term continuous measurement of the radioactivity level. It is made of an open-source Web application running on a SOHO server (e.g. QNAP sells Small Office Home Office servers) connected to a W-GM Counter device, C-GM Counter device or a compatible GMC-320 Geiger-Muller Counters from GQ Electronics LLC. Other compatible or DIY Geiger-Muller counters could also be used.  This project has been developed and is provided AS IS by AdNovea®.
+> **Low-cost DIY Wi-Fi Geiger-Müller Counter** designed for continuous radioactivity monitoring and seamless integration with the **A-GM Ecosystem**.
 
 ![W-GM Counter device](images/W-GM_02.jpg)
 
-See also:
+---
 
-**A-GM Manager:** - A web application for long-term continuously monitoring and storing on local servers the Beta/Gamma radiation levels acquired from Geiger-Muller Counters.
-(https://sourceforge.net/projects/a-gm-manager/)
+## Overview & Ecosystem
 
-**C-CGM Counter:** - Connected Geiger-Müller device (counter) hardware and firmware for recording radioactivity levels compatible with A-GM Manager. (https://sourceforge.net/projects/c-gm-counter/)
+The **W-GM Counter** is an affordable, battery-powered DIY Geiger-Müller counter built around an **ESP32 (Heltec WiFi Kit 32)** module. It measures ambient **beta, gamma, and X-ray radiation** and streams data wirelessly over Wi-Fi.
 
-**W-GM Counter:** - Wifi, battery powered Geiger-Müller device (counter) hardware and firmware for recording radioactivity levels compatible with A-GM Manager. (https://sourceforge.net/projects/w-gm-counter/)
+It is part of the broader **A-GM Project**, an open-source ecosystem designed for long-term, continuous radioactivity monitoring. The system pairs an open-source web application running on a local SOHO server (such as a QNAP NAS) with compatible hardware counters, including the **W-GM Counter**, **C-GM Counter**, **GQ Electronics GMC-320**, or other custom DIY Geiger-Müller counters.
 
+> **Disclaimer:** *This project has been developed and is provided "AS IS" by AdNovea®.*
 
+### Related Projects in the A-GM Ecosystem
 
-**************************************************************************************
- 
- 
- 
-**DEVICE SPECIFICATIONS (preliminary)**
+| Project | Description | Link |
+| :--- | :--- | :--- |
+| **A-GM Manager** | Open-source web application for long-term monitoring, alerting, and local server storage of Beta/Gamma radiation data. | [SourceForge](https://sourceforge.net/projects/a-gm-manager/ "A-GM Manager SourceForge") |
+| **C-GM Counter** | Connected (Ethernet/USB) Geiger-Müller hardware and firmware compatible with A-GM Manager. | [SourceForge](https://sourceforge.net/projects/c-gm-counter/ "C-GM Counter SourceForge") |
+| **W-GM Counter** | Wi-Fi, battery-powered Geiger-Müller hardware and firmware compatible with A-GM Manager *(this repository)*. | [SourceForge](https://sourceforge.net/projects/w-gm-counter/ "W-GM Counter SourceForge") |
 
- - 	Radiation detection : beta, gamma, X-ray
- - 	GM tube : STS-5 (CTC-5) / SBM-20  (400 V operating voltage)
- - 	Language support : English only
- - 	Maximum value 65 535 CPM / 425 µSv/h (theoretical)
- - 	Display values : Current CPM, Current µSv/h, Maximum µSv/h since startup, Average µSv/h since startup, Elapsed time since startup, one minute history, Level on bar graph
- - 	Alarm: User defined threshold, Alarm messages on LCD
- - 	Audio sound: Beep for each beta/gamma radiation pulse, Audible sound alarm
- - 	Device control from : Device internal menu, USB (require a serial console such as Termite) or Wifi (using a web browser)
- - 	Network connection using DHCP
- - 	Support for A-GM Manager web interface
- - 	User defined parameters (from Menu or through web interface)
- - 	GM tube conversion factor (CPM to µSv/h): Alarm threshold in CPM, Buzzer On or Off, Display timeout, Enable Network for communication to A-GM Manager, A-GM server IP definition (through USB or A-GM Manager), Internal H.V. voltmeter calibration  (through USB or A-GM Manager), 
- -  Connect to A-GM Manager for storing data and graphic display.
- -  Parameters can be permanently saved into EEPROM
- -  Lipo 3.7V battery powered with integrated recharging circuit
+---
 
+## Device Specifications (Preliminary)
 
- Physical Parameters:
+### Radiation & Sensor Capabilities
+* **Detected Radiation:** Beta, Gamma, and X-ray
+* **Supported GM Tubes:** STS-5 (CTC-5) / SBM-20 *(400V operating voltage)*
+* **Measurement Range:** Up to `65,535 CPM` / `425 µSv/h` *(theoretical maximum)*
+* **Calibration:** Adjustable GM tube conversion factor (`CPM` to `µSv/h`) and internal High-Voltage (HV) voltmeter calibration *(via USB or A-GM Manager)*
 
- -  WIFI 802.11b/g/n and USB ports
- - 	Size (W:100 x H:60 x D:25mm) : 	
- - 	Net weight with battery: ca 95g	
- - 	Power: 	5V DC pack (~2Watts)
- -  Interface: English only
+### Display & Alerts
+* **On-Screen Metrics:**
+  * Current radiation level in `CPM` and `µSv/h`
+  * Average and Maximum `µSv/h` since startup
+  * Elapsed time since startup
+  * 1-minute radiation history graph & real-time level bar graph
+* **Visual & Audio Alerts:**
+  * Audible buzzer click for every detected beta/gamma radiation pulse *(can be toggled On/Off)*
+  * User-defined `CPM` alarm threshold with on-screen LCD warning messages and audible alarm
+* **Interface Language:** English only
 
+### Connectivity & Configuration
+* **Control Interfaces:** Built-in device menu, USB serial console *(e.g., Termite)*, or Wi-Fi web interface
+* **Networking:** Wi-Fi `802.11 b/g/n` with automatic IP assignment via `DHCP`
+* **A-GM Manager Integration:** Connects directly to your local A-GM server for data logging and historical graphing
+* **Configurable Parameters:**
+  * GM tube conversion factor & HV voltmeter calibration
+  * CPM alarm threshold & Buzzer state (On/Off)
+  * Display screen timeout
+  * Network enable/disable & A-GM server IP configuration *(via USB or A-GM Manager)*
+* **Memory:** All user settings are permanently stored in non-volatile **EEPROM**
 
-**BUILDING the W-GM Counter device**
+### Physical & Power Specifications
 
-*Read the W-GM.PDF file*
+| Parameter | Specification |
+| :--- | :--- |
+| **Dimensions** | `100 mm (W) × 60 mm (H) × 25 mm (D)` |
+| **Net Weight** | `~95 g` *(including battery)* |
+| **Battery** | `3.7V LiPo` battery with integrated charging circuit |
+| **External Power** | `5V DC` power pack (`~2W`) via USB |
+| **Ports** | Wi-Fi `802.11 b/g/n` & Micro-USB |
+
+---
+
+## Hardware & Build Guide
+
+Complete assembly instructions, wiring details, and operating guidelines are documented in the **`W-GM.pdf`** manual included in this repository.
 
 ![W-GM Counter schematics](hardware/W-GM_00.png)
 
-![W-GM Counter schematics](images/W-GM_04.jpg)
+![W-GM Counter assembly](images/W-GM_04.jpg)
 
+![W-GM Counter OLED display](images/W-GM_05.jpg)
 
- **************************************************************************************
+---
 
+## Repository Files
 
+* **`W-GM.pdf`** — Complete user manual, schematics, and step-by-step building instructions.
+* **`WGM_1.x.bin`** — Pre-compiled firmware binary for the **ESP32 (Heltec WiFi Kit 32)** module.
 
-**FILES**
+---
 
- -  W-GM.pdf : User manual (with building instructions)
- -  WGM_1.x.bin : Firmware for ESP32 (Heltec Wifi kit32 module)
+## Release History
 
- **************************************************************************************
-
-![W-GM Counter OLED](images/W-GM_05.jpg)
-
-
-**VERSIONS**
-
- -  **1.1.0** 02-12-2018  official release for ESP-32
- -  **1.0.0** 20-10-2018  pre-release for ESP-32
-
-**************************************************************************************
+* **v1.1.0** *(2018-12-02)* — Official release for ESP32.
+* **v1.0.0** *(2018-10-20)* — Initial pre-release for ESP32.
